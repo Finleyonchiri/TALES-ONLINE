@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Community — Tales Online IT Organization</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .community-intro { max-width: 620px; }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      padding: 0.45rem 1.1rem;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1.5px solid var(--parchment);
+      color: var(--ink-muted);
+      background: var(--white);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,131,10,.06);
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      min-height: 200px;
+    }
+    .member-card {
+      background: var(--white);
+      border: 1px solid var(--parchment);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: var(--transition);
+    }
+    .member-card:hover {
+      border-color: var(--gold-pale);
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+    .member-card-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .mc-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .mc-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.1rem; }
+    .mc-location { font-size: 0.78rem; color: var(--ink-muted); }
+    .mc-division {
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .mc-date { font-size: 0.72rem; color: var(--ink-muted); margin-top: 0.25rem; }
+
+    .loading-state {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem;
+      color: var(--ink-muted);
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 36px; height: 36px;
+      border: 3px solid var(--parchment);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 1rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem;
+    }
+    .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+    .stats-strip {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .ss-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .ss-num {
+      font-family: var(--ff-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .ss-label {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-family: var(--ff-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .community-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 900px) {
+      .members-grid { grid-template-columns: 1fr 1fr; }
+      .community-info-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .members-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="wordmark">Tales Online</span>
+        <span class="tagline-nav">Doing It Better</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="community.html" class="nav-link">Community</a></li>
+        <li><a href="elections.html" class="nav-link">Elections</a></li>
+      </ul>
+      <a href="join.html" class="btn btn-primary nav-cta">Join Us</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="community.html" class="nav-link">Community</a>
+  <a href="elections.html" class="nav-link">Elections</a>
+  <a href="join.html" class="btn btn-primary" style="margin-top:.5rem;text-align:center;">Join Us</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="community-intro">
+      <span class="label">The Community</span>
+      <h1 style="margin:.8rem 0 1rem;">A People,<br><em style="color:var(--gold);font-style:italic;">Not Just Members.</em></h1>
+      <p style="font-size:1.05rem;">This is the Tales Online member register — approved members across all seven divisions. The people doing it better.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <!-- LIVE STATS -->
+    <div class="stats-strip" id="live-stats">
+      <div class="ss-item">
+        <span class="ss-num" id="stat-total">—</span>
+        <span class="ss-label">Total Members</span>
+      </div>
+      <div class="ss-item">
+        <span class="ss-num" id="stat-divisions">7</span>
+        <span class="ss-label">Divisions</span>
+      </div>
+      <div class="ss-item">
+        <span class="ss-num" id="stat-pending">—</span>
+        <span class="ss-label">Pending Review</span>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-division="all">All Members</button>
+      <button class="filter-btn" data-division="web-development">Web Dev</button>
+      <button class="filter-btn" data-division="graphic-design">Graphic Design</button>
+      <button class="filter-btn" data-division="interior-design">Interior Design</button>
+      <button class="filter-btn" data-division="writing-club">Writing Club</button>
+      <button class="filter-btn" data-division="fashion-apparel">Fashion</button>
+      <button class="filter-btn" data-division="school-systems">School Systems</button>
+      <button class="filter-btn" data-division="community-governance">Community</button>
+    </div>
+
+    <!-- MEMBER GRID -->
+    <div class="members-grid" id="members-grid">
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading members...</p>
+      </div>
+    </div>
+
+    <!-- COMMUNITY INFO -->
+    <div class="community-info-grid">
+      <div class="card reveal">
+        <h4 style="margin-bottom:.5rem;">🗳 Elections</h4>
+        <p style="font-size:.875rem;">Tales Online holds regular elections for divisional leadership and organizational positions. Approved members are eligible to vote and stand.</p>
+        <a href="elections.html" class="btn-ghost btn" style="margin-top:1rem;font-size:.85rem;">View Elections →</a>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        <h4 style="margin-bottom:.5rem;">📋 Member Register</h4>
+        <p style="font-size:.875rem;">This directory is live — updated directly from our Firebase database as applications are approved by the committee.</p>
+        <a href="join.html" class="btn-ghost btn" style="margin-top:1rem;font-size:.85rem;">Apply to Join →</a>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <h4 style="margin-bottom:.5rem;">🌍 Community Culture</h4>
+        <p style="font-size:.875rem;">We meet, we collaborate, we critique, and we build. Tales Online is a living community — not a mailing list. Events and sessions run regularly.</p>
+        <a href="about.html" class="btn-ghost btn" style="margin-top:1rem;font-size:.85rem;">Learn More →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark">Tales Online</span>
+        <p>A multi-disciplinary organization founded by Finley Nyabuga.</p>
+        <em class="footer-motto">"Doing It Better"</em>
+      </div>
+      <div class="footer-col">
+        <h5>Organization</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="elections.html">Elections</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">All Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:nyabugafinley@gmail.com">nyabugafinley@gmail.com</a></li>
+          <li><a href="https://talesme.top" target="_blank">talesme.top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024–2026 Tales Online IT Organization</span>
+      <span>Founded by <a href="about.html">Finley Nyabuga</a></span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+  import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyAM4R6aBRGGMQsHXi_uJgtQpi73SUKIfrE',
+    authDomain: 'sign-in-b3cbf.firebaseapp.com',
+    databaseURL: 'https://sign-in-b3cbf-default-rtdb.firebaseio.com',
+    projectId: 'sign-in-b3cbf',
+    storageBucket: 'sign-in-b3cbf.firebasestorage.app',
+    messagingSenderId: '444130382857',
+    appId: '1:444130382857:web:6cd817f6ca5f617f8094d8',
+    measurementId: 'G-5K0M53WFRJ'
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const DIVISION_LABELS = {
+    'web-development':      'Web Development',
+    'school-systems':       'School Systems',
+    'fashion-apparel':      'Fashion & Apparel',
+    'graphic-design':       'Graphic Design',
+    'interior-design':      'Interior Design',
+    'writing-club':         'Writing Club',
+    'community-governance': 'Community',
+    'general':              'General'
+  };
+
+  const AVATAR_COLORS = [
+    '#C9830A','#B84C1E','#4A6741','#2563EB','#7C3AED',
+    '#0891B2','#BE185D','#047857','#DC2626','#9333EA'
+  ];
+
+  function getInitials(name) {
+    return name.split(' ').slice(0,2).map(n => n[0]).join('').toUpperCase();
+  }
+
+  function getColor(name) {
+    let hash = 0;
+    for (let c of name) hash = c.charCodeAt(0) + ((hash << 5) - hash);
+    return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    return new Date(iso).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+  }
+
+  function renderMember(data) {
+    const card = document.createElement('div');
+    card.className = 'member-card';
+    card.dataset.division = data.division || 'general';
+    card.innerHTML = `
+      <div class="member-card-top">
+        <div class="mc-avatar" style="background:${getColor(data.fullname)}">${getInitials(data.fullname)}</div>
+        <div>
+          <div class="mc-name">${data.fullname}</div>
+          <div class="mc-location">📍 ${data.location || 'Kenya'}</div>
+        </div>
+      </div>
+      <div class="mc-division">${DIVISION_LABELS[data.division] || data.division}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span class="badge badge-approved">Approved</span>
+        <span class="mc-date">${formatDate(data.submittedAt)}</span>
+      </div>
+    `;
+    return card;
+  }
+
+  let allMembers = [];
+  let activeFilter = 'all';
+
+  function renderGrid(filter) {
+    const grid = document.getElementById('members-grid');
+    const filtered = filter === 'all'
+      ? allMembers
+      : allMembers.filter(m => m.division === filter);
+
+    grid.innerHTML = '';
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><p>No members in this division yet. <a href="join.html" style="color:var(--gold)">Be the first →</a></p></div>`;
+      return;
+    }
+    filtered.forEach(m => grid.appendChild(renderMember(m)));
+  }
+
+  // Load members from Firebase
+  const appRef = ref(db, 'applications');
+  onValue(appRef, (snapshot) => {
+    allMembers = [];
+    let pendingCount = 0;
+    if (snapshot.exists()) {
+      snapshot.forEach(child => {
+        const d = child.val();
+        if (d.status === 'approved') allMembers.push(d);
+        if (d.status === 'pending') pendingCount++;
+      });
+    }
+    document.getElementById('stat-total').textContent = allMembers.length;
+    document.getElementById('stat-pending').textContent = pendingCount;
+    renderGrid(activeFilter);
+  });
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.division;
+      renderGrid(activeFilter);
+    });
+  });
+</script>
+<script src="../js/main.js"></script>
+</body>
+</html>

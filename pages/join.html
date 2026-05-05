@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Join Us — Tales Online IT Organization</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .join-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+      padding-top: 2rem;
+    }
+    .join-sidebar .label { display: block; margin-bottom: 1rem; }
+    .join-sidebar h2 { margin-bottom: 1rem; }
+    .join-sidebar h2 em { color: var(--gold); font-style: italic; }
+    .join-sidebar p { margin-bottom: 1.5rem; }
+
+    .process-steps { margin-top: 2.5rem; }
+    .process-step {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-body h4 { margin-bottom: 0.25rem; font-size: 0.95rem; }
+    .step-body p  { font-size: 0.85rem; margin: 0; }
+
+    .join-form-card {
+      background: var(--white);
+      border: 1px solid var(--parchment);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+    }
+    .join-form-card h3 {
+      margin-bottom: 0.3rem;
+    }
+    .join-form-card .form-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 2rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--ff-body);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .submit-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,131,10,.3); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 1rem;
+    }
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .success-state h3 { color: var(--gold); margin-bottom: 0.75rem; }
+    .success-state p  { font-size: 0.9rem; }
+
+    .ref-code {
+      font-family: var(--ff-mono);
+      background: var(--cream);
+      border: 1px solid var(--parchment);
+      border-radius: var(--radius);
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      margin: 1rem 0;
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .disclaimer {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 1rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .join-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .join-form-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="wordmark">Tales Online</span>
+        <span class="tagline-nav">Doing It Better</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="community.html" class="nav-link">Community</a></li>
+        <li><a href="elections.html" class="nav-link">Elections</a></li>
+      </ul>
+      <a href="join.html" class="btn btn-primary nav-cta">Join Us</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="community.html" class="nav-link">Community</a>
+  <a href="elections.html" class="nav-link">Elections</a>
+  <a href="join.html" class="btn btn-primary" style="margin-top:.5rem;text-align:center;">Join Us</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="label">Membership</span>
+    <h1 style="margin:.8rem 0 1rem;">Become a <em style="color:var(--gold);font-style:italic;">Member</em></h1>
+    <p style="max-width:520px;font-size:1.05rem;">Submit your information below. Your application goes to our membership committee for review. Approved members are added to the register and gain full Tales Online privileges.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="join-layout">
+
+      <!-- SIDEBAR -->
+      <div class="join-sidebar reveal">
+        <span class="label">The Process</span>
+        <h2>Simple.<br><em>Intentional.</em></h2>
+        <div class="divider"></div>
+        <p>We don't do mass registrations. Every member is reviewed because we want people who actually want to be here — not just names on a list.</p>
+
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h4>Submit your application</h4>
+              <p>Fill in your name, email, location, and the division you want to join. That's it.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h4>We review your application</h4>
+              <p>The membership committee looks at your interest and division. We respond via email.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h4>You get approved (or not)</h4>
+              <p>If approved, you're added to the member register and onboarded into your division.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h4>Start doing it better</h4>
+              <p>You now have access to community, elections, projects, and all Tales Online activities.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--cream);border:1px solid var(--parchment);border-radius:var(--radius-lg);padding:1.5rem;margin-top:2rem;">
+          <h4 style="margin-bottom:.5rem;">Who should apply?</h4>
+          <p style="font-size:.875rem;margin:0;">Anyone with a skill, a hunger to learn, or something to contribute. Developers, designers, writers, fashion lovers, interior enthusiasts — you belong here if you're serious about doing it better.</p>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="reveal reveal-delay-2">
+        <div class="join-form-card">
+          <h3>Apply for Membership</h3>
+          <p class="form-sub">Your name goes to our review committee — no password, no account needed.</p>
+
+          <div id="form-view">
+            <div class="form-group">
+              <label class="form-label" for="fullname">Full Name *</label>
+              <input type="text" id="fullname" class="form-control" placeholder="e.g. Jane Otieno" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address *</label>
+              <input type="email" id="email" class="form-control" placeholder="your@email.com" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="form-control" placeholder="+254 7xx xxx xxx" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="location">City / Location *</label>
+              <input type="text" id="location" class="form-control" placeholder="e.g. Nairobi, Kenya" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="division">Division of Interest *</label>
+              <select id="division" class="form-control" required>
+                <option value="" disabled selected>Select a division</option>
+                <option value="web-development">Web Development</option>
+                <option value="school-systems">School Systems</option>
+                <option value="fashion-apparel">Fashion & Apparel</option>
+                <option value="graphic-design">Graphic Design</option>
+                <option value="interior-design">Interior Design</option>
+                <option value="writing-club">Writing Club</option>
+                <option value="community-governance">Community & Governance</option>
+                <option value="general">General / Undecided</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="skills">Your Skills / What You Bring</label>
+              <textarea id="skills" class="form-control" placeholder="Tell us briefly what skills you have or what you're hoping to learn..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="motivation">Why Tales Online?</label>
+              <textarea id="motivation" class="form-control" placeholder="Why do you want to join? What does 'doing it better' mean to you?" style="min-height:90px;"></textarea>
+            </div>
+
+            <button class="submit-btn" id="submit-btn" onclick="submitApplication()">
+              <span id="btn-text">Submit Application →</span>
+            </button>
+            <p class="disclaimer">By submitting, you agree to be contacted at the email provided. We do not share your information with third parties.</p>
+          </div>
+
+          <div class="success-state" id="success-view">
+            <div class="success-icon">✅</div>
+            <h3>Application Submitted!</h3>
+            <p>Thank you for applying to Tales Online. Your application is now under review.</p>
+            <div class="ref-code" id="ref-code">REF-XXXXXX</div>
+            <p style="font-size:.82rem;color:var(--ink-muted);margin-top:.5rem;">Save your reference code. We'll reach out to your email once a decision is made — usually within 3–7 days.</p>
+            <a href="../index.html" class="btn btn-outline" style="margin-top:1.5rem;width:100%;justify-content:center;">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark">Tales Online</span>
+        <p>A multi-disciplinary organization founded by Finley Nyabuga.</p>
+        <em class="footer-motto">"Doing It Better"</em>
+      </div>
+      <div class="footer-col">
+        <h5>Organization</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="elections.html">Elections</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">All Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:nyabugafinley@gmail.com">nyabugafinley@gmail.com</a></li>
+          <li><a href="https://talesme.top" target="_blank">talesme.top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024–2026 Tales Online IT Organization</span>
+      <span>Founded by <a href="about.html">Finley Nyabuga</a></span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+  import { getDatabase, ref, push, set } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyAM4R6aBRGGMQsHXi_uJgtQpi73SUKIfrE',
+    authDomain: 'sign-in-b3cbf.firebaseapp.com',
+    databaseURL: 'https://sign-in-b3cbf-default-rtdb.firebaseio.com',
+    projectId: 'sign-in-b3cbf',
+    storageBucket: 'sign-in-b3cbf.firebasestorage.app',
+    messagingSenderId: '444130382857',
+    appId: '1:444130382857:web:6cd817f6ca5f617f8094d8',
+    measurementId: 'G-5K0M53WFRJ'
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  function showToast(msg, type = 'info') {
+    const tc = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = `<span>${msg}</span>`;
+    tc.appendChild(t);
+    setTimeout(() => t.remove(), 4500);
+  }
+
+  function generateRef() {
+    return 'REF-' + Math.random().toString(36).substring(2,8).toUpperCase();
+  }
+
+  window.submitApplication = async function() {
+    const fullname   = document.getElementById('fullname').value.trim();
+    const email      = document.getElementById('email').value.trim();
+    const phone      = document.getElementById('phone').value.trim();
+    const location   = document.getElementById('location').value.trim();
+    const division   = document.getElementById('division').value;
+    const skills     = document.getElementById('skills').value.trim();
+    const motivation = document.getElementById('motivation').value.trim();
+
+    if (!fullname || !email || !location || !division) {
+      showToast('Please fill in all required fields.', 'error');
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showToast('Please enter a valid email address.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('submit-btn');
+    const btnText = document.getElementById('btn-text');
+    btn.disabled = true;
+    btnText.textContent = 'Submitting...';
+
+    const refCode = generateRef();
+    const payload = {
+      fullname,
+      email,
+      phone: phone || null,
+      location,
+      division,
+      skills: skills || null,
+      motivation: motivation || null,
+      refCode,
+      status: 'pending',
+      submittedAt: new Date().toISOString(),
+      timestamp: Date.now()
+    };
+
+    try {
+      const applicationsRef = ref(db, 'applications');
+      const newRef = push(applicationsRef);
+      await set(newRef, payload);
+
+      document.getElementById('ref-code').textContent = refCode;
+      document.getElementById('form-view').style.display = 'none';
+      document.getElementById('success-view').style.display = 'block';
+      showToast('Application submitted successfully!', 'success');
+    } catch (err) {
+      console.error(err);
+      showToast('Something went wrong. Please try again.', 'error');
+      btn.disabled = false;
+      btnText.textContent = 'Submit Application →';
+    }
+  };
+</script>
+<script src="../js/main.js"></script>
+</html>

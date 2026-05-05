@@ -1,0 +1,77 @@
+{
+  "rules": {
+    // ── Applications (membership join requests) ───────────────────
+    "applications": {
+      // Anyone can submit a new application (push = write new child)
+      ".read": false,
+      "$applicationId": {
+        // Allow creating a new application if it has required fields and status is "pending"
+        ".write": "
+          !data.exists() &&
+          newData.hasChildren(['fullname', 'email', 'location', 'division', 'status', 'timestamp']) &&
+          newData.child('status').val() === 'pending' &&
+          newData.child('fullname').isString() &&
+          newData.child('fullname').val().length >= 2 &&
+          newData.child('fullname').val().length <= 100 &&
+          newData.child('email').isString() &&
+          newData.child('email').val().length <= 200 &&
+          newData.child('location').isString() &&
+          newData.child('division').isString() &&
+          newData.child('timestamp').isNumber()
+        ",
+        // Once written, cannot be modified by public (admin changes status server-side)
+        ".read": false
+      }
+    },
+
+    // ── Approved Members (public read-only) ───────────────────────
+    "members": {
+      // Public can read the approved member list (used by community page)
+      ".read": true,
+      // Only admin (server-side) can write
+      ".write": false,
+      "$memberId": {
+        ".validate": "
+          newData.hasChildren(['fullname', 'location', 'division', 'approvedAt']) &&
+          newData.child('fullname').isString() &&
+          newData.child('division').isString()
+        "
+      }
+    },
+
+    // ── Elections ─────────────────────────────────────────────────
+    "elections": {
+      // Public can read elections and vote counts
+      ".read": true,
+      // Creating elections: admin only (server-side)
+      ".write": false,
+      "$electionId": {
+        "candidates": {
+          "$candidateId": {
+            // Votes: increment only (public write to votes counter only)
+            "votes": {
+              ".write": "
+                data.exists() &&
+                newData.isNumber() &&
+                newData.val() === data.val() + 1
+              ",
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            }
+          }
+        }
+      }
+    },
+
+    // ── Site Content (announcements, events) ──────────────────────
+    "content": {
+      ".read": true,
+      ".write": false
+    },
+
+    // ── Block everything else ─────────────────────────────────────
+    "$other": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

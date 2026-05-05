@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Tales Online IT Organization</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    /* ── About page styles ── */
+    .about-lead {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 4rem;
+    }
+    .about-lead-text .label { margin-bottom: 1rem; display: block; }
+    .about-lead-text h2 { margin-bottom: 1rem; }
+    .about-lead-text h2 em { font-style: italic; color: var(--gold); }
+    .about-lead-text p { margin-bottom: 1rem; }
+
+    .founder-block {
+      background: var(--white);
+      border: 1px solid var(--parchment);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      position: relative;
+    }
+    .founder-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--rust));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .founder-initials {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--rust));
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      font-weight: 900;
+      margin-bottom: 1.2rem;
+    }
+    .founder-block h3 { margin-bottom: 0.25rem; }
+    .founder-role {
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .founder-quote {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-soft);
+      border-left: 3px solid var(--gold);
+      padding-left: 1rem;
+      margin-top: 1.2rem;
+    }
+    .founder-links { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .founder-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 1px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .value-card {
+      background: var(--white);
+      border: 1px solid var(--parchment);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .value-card:hover {
+      border-color: var(--gold-pale);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .value-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .value-card h4 { margin-bottom: 0.5rem; }
+    .value-card p { font-size: 0.875rem; }
+
+    .history-timeline { position: relative; padding-left: 2.5rem; }
+    .history-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--parchment));
+    }
+    .timeline-item { position: relative; margin-bottom: 3rem; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.9rem; top: 0.35rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .timeline-year {
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .timeline-item h4 { margin-bottom: 0.4rem; }
+    .timeline-item p  { font-size: 0.9rem; }
+
+    @media (max-width: 900px) {
+      .about-lead { grid-template-columns: 1fr; gap: 3rem; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="wordmark">Tales Online</span>
+        <span class="tagline-nav">Doing It Better</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="community.html" class="nav-link">Community</a></li>
+        <li><a href="elections.html" class="nav-link">Elections</a></li>
+      </ul>
+      <a href="join.html" class="btn btn-primary nav-cta">Join Us</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="community.html" class="nav-link">Community</a>
+  <a href="elections.html" class="nav-link">Elections</a>
+  <a href="join.html" class="btn btn-primary" style="margin-top:.5rem;text-align:center;">Join Us</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="label">Who We Are</span>
+    <h1 style="margin:.8rem 0 1rem;">About <em style="color:var(--gold);font-style:italic;">Tales Online</em></h1>
+    <p style="max-width:580px;font-size:1.05rem;">We are more than an agency. We are a faith-rooted, ambition-driven organization that believes ordinary people can do extraordinary work — when organized.</p>
+  </div>
+</section>
+
+<!-- ABOUT LEAD -->
+<section class="section">
+  <div class="container">
+    <div class="about-lead">
+      <div class="about-lead-text reveal">
+        <span class="label">The Story</span>
+        <h2>Born from a belief that <em>doing it better</em> is always possible.</h2>
+        <div class="divider"></div>
+        <p>Tales Online IT Organization started as a single developer's ambition — to build things that matter, that last, and that actually work. Founded by Finley Nyabuga in Kisumu, Kenya, it grew from a portfolio into a movement.</p>
+        <p>Today, Tales Online operates across seven divisions: web development, school systems, fashion & apparel, graphic design, interior design, writing club, and community operations. Each division is staffed by members who joined because they believed in the same thing.</p>
+        <p>The motto is simple: <strong>Doing It Better.</strong> Not just better than before — better than expected.</p>
+      </div>
+      <div id="team" class="founder-block reveal reveal-delay-2">
+        <div class="founder-initials">FN</div>
+        <h3>Finley Nyabuga</h3>
+        <span class="founder-role">Founder & Executive Director</span>
+        <p>Finley is a second-year Interior Design with IT student at Maseno University and a self-taught full-stack developer. He operates under the brand name "Tales" and leads the organization across all its divisions.</p>
+        <blockquote class="founder-quote">"We don't just build projects — we build people who build things."</blockquote>
+        <div class="founder-links">
+          <a href="https://talesme.top" target="_blank">talesme.top →</a>
+          <a href="mailto:nyabugafinley@gmail.com">Contact Finley</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section bg-cream">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:3.5rem;">
+      <span class="label">What Drives Us</span>
+      <h2>Our Core Values</h2>
+      <div class="divider divider-center"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <span class="value-icon">✦</span>
+        <h4>Originality</h4>
+        <p>We don't copy trends. We set them. Every product, every design, every word must be distinctly Tales.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <span class="value-icon">🕊</span>
+        <h4>Faith-Rooted Resilience</h4>
+        <p>We build from a place of purpose and conviction. When things are hard, we dig deeper — not give up.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <span class="value-icon">🌍</span>
+        <h4>Global Ambition</h4>
+        <p>We are Kenyan. We are African. And we are fully global. Our vision has no geographical limit.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <span class="value-icon">🤝</span>
+        <h4>Community First</h4>
+        <p>Every member matters. Every voice counts. We grow together or we don't grow at all.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION/MISSION -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+      <div class="reveal">
+        <span class="label">Vision</span>
+        <h2 style="margin:.8rem 0 1rem;">To be Africa's most original multi-disciplinary organization.</h2>
+        <p>We see a generation of organized, skilled, and unstoppable African creators — with Tales Online as their anchor and their launchpad.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <span class="label">Mission</span>
+        <h2 style="margin:.8rem 0 1rem;">Build, design, write, and lead — doing it better every time.</h2>
+        <p>Tales Online equips its members with real skills, real projects, and real community. We operate across disciplines so no talent is left without a home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section bg-cream">
+  <div class="container">
+    <div class="text-center reveal" style="margin-bottom:3.5rem;">
+      <span class="label">Our Journey</span>
+      <h2>How We Got Here</h2>
+      <div class="divider divider-center"></div>
+    </div>
+    <div style="max-width:640px;margin:0 auto;">
+      <div class="history-timeline">
+        <div class="timeline-item reveal">
+          <span class="timeline-year">2024 — Foundation</span>
+          <h4>Tales Online IT Organization is founded</h4>
+          <p>Finley Nyabuga launches Tales Online from Kisumu, Kenya — with a focus on web development and digital design.</p>
+        </div>
+        <div class="timeline-item reveal reveal-delay-1">
+          <span class="timeline-year">2024 — Expansion</span>
+          <h4>Divisions created across disciplines</h4>
+          <p>The organization expands to include graphic design, interior design, school systems, and the fashion shop — becoming a true multi-disciplinary agency.</p>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <span class="timeline-year">2025 — Community</span>
+          <h4>Writing Club and Community chapter launched</h4>
+          <p>The Writing Club opens, bringing in philosophers, storytellers, and thinkers. The community governance structure is introduced with elections and member registers.</p>
+        </div>
+        <div class="timeline-item reveal reveal-delay-3">
+          <span class="timeline-year">2026 — Now</span>
+          <h4>Going global — doing it better</h4>
+          <p>Tales Online grows its membership, continues executing at the highest level, and sets its sights on continental and global reach.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip" style="padding:4rem 0;background:linear-gradient(135deg,var(--gold),var(--gold-light));">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;">
+      <div>
+        <h2 style="color:var(--white);margin-bottom:.4rem;">Ready to be part of the story?</h2>
+        <p style="color:rgba(255,255,255,.8)">Submit your name. Get approved. Do it better with us.</p>
+      </div>
+      <a href="join.html" class="btn" style="background:var(--ink);color:var(--ivory);font-size:1rem;padding:1rem 2.5rem;white-space:nowrap;">Join Now →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark">Tales Online</span>
+        <p>A multi-disciplinary organization founded by Finley Nyabuga.</p>
+        <em class="footer-motto">"Doing It Better"</em>
+      </div>
+      <div class="footer-col">
+        <h5>Organization</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="elections.html">Elections</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">All Services</a></li>
+          <li><a href="services.html#web">Web Dev</a></li>
+          <li><a href="services.html#design">Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:nyabugafinley@gmail.com">nyabugafinley@gmail.com</a></li>
+          <li><a href="https://talesme.top" target="_blank">talesme.top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024–2026 Tales Online IT Organization</span>
+      <span>Founded by <a href="about.html">Finley Nyabuga</a></span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<script src="../js/main.js"></script>
+</body>
+</html>

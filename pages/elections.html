@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elections — Tales Online IT Organization</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .elections-intro { max-width: 640px; }
+
+    .elections-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .election-sidebar .label { display: block; margin-bottom: 1rem; }
+
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .rule-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--white);
+      border: 1px solid var(--parchment);
+      border-radius: var(--radius);
+    }
+    .rule-num {
+      font-family: var(--ff-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .rule-item p { font-size: 0.875rem; margin: 0; }
+
+    .election-main { display: flex; flex-direction: column; gap: 2rem; }
+
+    .election-card {
+      background: var(--white);
+      border: 1px solid var(--parchment);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .election-card:hover { box-shadow: var(--shadow-md); }
+
+    .election-card-header {
+      padding: 1.5rem 1.75rem;
+      border-bottom: 1px solid var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .election-card-header h3 { margin: 0; font-size: 1.1rem; }
+    .election-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.3rem;
+    }
+    .election-status {
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+    .status-open    { background: #D1FAE5; color: #065F46; }
+    .status-closed  { background: #FEE2E2; color: #991B1B; }
+    .status-upcoming{ background: #FEF3C7; color: #92400E; }
+
+    .election-card-body { padding: 1.5rem 1.75rem; }
+    .election-description { font-size: 0.9rem; margin-bottom: 1.25rem; }
+
+    .candidates-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .candidate-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--parchment);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .candidate-row:hover { border-color: var(--gold-pale); background: rgba(201,131,10,.02); }
+    .cand-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .cand-info { flex: 1; }
+    .cand-name  { font-weight: 600; font-size: 0.9rem; }
+    .cand-role  { font-size: 0.78rem; color: var(--ink-muted); }
+    .vote-bar-wrap { width: 120px; }
+    .vote-bar-bg {
+      height: 6px;
+      background: var(--parchment);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .vote-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+    .vote-count {
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+      text-align: right;
+    }
+    .vote-btn {
+      padding: 0.45rem 1rem;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .vote-btn:hover  { background: var(--gold-light); }
+    .vote-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .election-card-footer {
+      padding: 1rem 1.75rem;
+      background: var(--cream);
+      border-top: 1px solid var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .no-elections {
+      text-align: center;
+      padding: 4rem;
+      background: var(--white);
+      border: 1px dashed var(--parchment);
+      border-radius: var(--radius-lg);
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 32px; height: 32px;
+      border: 3px solid var(--parchment);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 900px) {
+      .elections-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <span class="wordmark">Tales Online</span>
+        <span class="tagline-nav">Doing It Better</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="community.html" class="nav-link">Community</a></li>
+        <li><a href="elections.html" class="nav-link">Elections</a></li>
+      </ul>
+      <a href="join.html" class="btn btn-primary nav-cta">Join Us</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" class="nav-link">Home</a>
+  <a href="about.html" class="nav-link">About</a>
+  <a href="services.html" class="nav-link">Services</a>
+  <a href="community.html" class="nav-link">Community</a>
+  <a href="elections.html" class="nav-link">Elections</a>
+  <a href="join.html" class="btn btn-primary" style="margin-top:.5rem;text-align:center;">Join Us</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="elections-intro">
+      <span class="label">Governance</span>
+      <h1 style="margin:.8rem 0 1rem;"><em style="color:var(--gold);font-style:italic;">Elections</em> &<br>Leadership</h1>
+      <p style="font-size:1.05rem;">Tales Online is a governed organization. We hold elections for divisional heads, secretary positions, and executive roles. Every approved member can participate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="elections-layout">
+
+      <!-- SIDEBAR: RULES -->
+      <div class="election-sidebar reveal">
+        <span class="label">Election Rules</span>
+        <h2 style="margin:.8rem 0 1rem;">How It Works</h2>
+        <div class="divider"></div>
+        <p>Our elections are transparent, fair, and open to all approved members. Results are stored in Firebase and visible in real time.</p>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="rule-num">01</span>
+            <p>Only approved members may vote. If you haven't been approved yet, <a href="join.html" style="color:var(--gold)">apply first</a>.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">02</span>
+            <p>Each voter may cast one vote per election position.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">03</span>
+            <p>Voting is open for a defined period. Closed elections are archived for transparency.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">04</span>
+            <p>The candidate with the most votes wins the position and serves until the next election cycle.</p>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">05</span>
+            <p>Any approved member may nominate themselves for open positions. Nominations are reviewed by the Founder.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;padding:1.5rem;background:var(--cream);border:1px solid var(--parchment);border-radius:var(--radius-lg);">
+          <h4 style="margin-bottom:.5rem;">Want to run for a position?</h4>
+          <p style="font-size:.875rem;margin-bottom:1rem;">Contact Finley directly to nominate yourself for an upcoming election.</p>
+          <a href="mailto:nyabugafinley@gmail.com" class="btn btn-outline" style="font-size:.85rem;">Contact Founder →</a>
+        </div>
+      </div>
+
+      <!-- MAIN: ELECTIONS -->
+      <div class="election-main reveal reveal-delay-2">
+        <div id="elections-container" style="text-align:center;padding:3rem;">
+          <div class="loading-spinner"></div>
+          <p style="margin-top:1rem;color:var(--ink-muted);">Loading elections...</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark">Tales Online</span>
+        <p>A multi-disciplinary organization founded by Finley Nyabuga.</p>
+        <em class="footer-motto">"Doing It Better"</em>
+      </div>
+      <div class="footer-col">
+        <h5>Organization</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="elections.html">Elections</a></li>
+          <li><a href="community.html">Community</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul><li><a href="services.html">All Services</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:nyabugafinley@gmail.com">nyabugafinley@gmail.com</a></li>
+          <li><a href="https://talesme.top" target="_blank">talesme.top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024–2026 Tales Online IT Organization</span>
+      <span>Founded by <a href="about.html">Finley Nyabuga</a></span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+  import { getDatabase, ref, onValue, push, set, get, child } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+
+  const firebaseConfig = {
+    apiKey: 'AIzaSyAM4R6aBRGGMQsHXi_uJgtQpi73SUKIfrE',
+    authDomain: 'sign-in-b3cbf.firebaseapp.com',
+    databaseURL: 'https://sign-in-b3cbf-default-rtdb.firebaseio.com',
+    projectId: 'sign-in-b3cbf',
+    storageBucket: 'sign-in-b3cbf.firebasestorage.app',
+    messagingSenderId: '444130382857',
+    appId: '1:444130382857:web:6cd817f6ca5f617f8094d8',
+    measurementId: 'G-5K0M53WFRJ'
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  function showToast(msg, type = 'info') {
+    const tc = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = `<span>${msg}</span>`;
+    tc.appendChild(t);
+    setTimeout(() => t.remove(), 4500);
+  }
+
+  function getInitials(name) {
+    return name.split(' ').slice(0,2).map(n=>n[0]).join('').toUpperCase();
+  }
+
+  const AVATAR_COLORS = ['#C9830A','#B84C1E','#4A6741','#2563EB','#7C3AED','#0891B2'];
+  function getColor(name) {
+    let h = 0;
+    for (let c of name) h = c.charCodeAt(0) + ((h<<5)-h);
+    return AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length];
+  }
+
+  function renderElection(elId, election) {
+    const isOpen = election.status === 'open';
+    const statusLabel = { open: 'Open', closed: 'Closed', upcoming: 'Upcoming' }[election.status] || election.status;
+    const statusClass = { open: 'status-open', closed: 'status-closed', upcoming: 'status-upcoming' }[election.status] || 'status-upcoming';
+
+    const candidates = election.candidates ? Object.entries(election.candidates) : [];
+    const totalVotes = candidates.reduce((sum, [,c]) => sum + (c.votes || 0), 0);
+
+    const candidateHTML = candidates.map(([candId, cand]) => {
+      const pct = totalVotes > 0 ? Math.round((cand.votes||0) / totalVotes * 100) : 0;
+      return `
+        <div class="candidate-row" id="cand-${elId}-${candId}">
+          <div class="cand-avatar" style="background:${getColor(cand.name)}">${getInitials(cand.name)}</div>
+          <div class="cand-info">
+            <div class="cand-name">${cand.name}</div>
+            <div class="cand-role">${cand.subtitle || ''}</div>
+          </div>
+          <div class="vote-bar-wrap">
+            <div class="vote-bar-bg">
+              <div class="vote-bar-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="vote-count">${cand.votes||0} vote${(cand.votes||0)!==1?'s':''} · ${pct}%</div>
+          </div>
+          ${isOpen ? `<button class="vote-btn" onclick="castVote('${elId}','${candId}')">Vote</button>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="election-card reveal" id="election-${elId}">
+        <div class="election-card-header">
+          <div>
+            <span class="label" style="display:block;margin-bottom:.3rem;">${election.division || 'Organization-Wide'}</span>
+            <h3>${election.title}</h3>
+          </div>
+          <div class="election-meta">
+            <span class="election-status ${statusClass}">${statusLabel}</span>
+            ${election.endDate ? `<span style="font-size:.72rem;color:var(--ink-muted)">Ends ${election.endDate}</span>` : ''}
+          </div>
+        </div>
+        <div class="election-card-body">
+          ${election.description ? `<p class="election-description">${election.description}</p>` : ''}
+          <div class="candidates-list">
+            ${candidateHTML || '<p style="color:var(--ink-muted);font-size:.875rem;">No candidates yet.</p>'}
+          </div>
+        </div>
+        <div class="election-card-footer">
+          <span>Total votes cast: <strong>${totalVotes}</strong></span>
+          <span>${isOpen ? '🟢 Voting is open' : '⭕ Voting is closed'}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  window.castVote = async function(electionId, candidateId) {
+    const voterKey = `voted_${electionId}`;
+    if (localStorage.getItem(voterKey)) {
+      showToast('You have already voted in this election.', 'error');
+      return;
+    }
+    try {
+      const voteRef = ref(db, `elections/${electionId}/candidates/${candidateId}/votes`);
+      const snap = await get(voteRef);
+      const current = snap.exists() ? snap.val() : 0;
+      await set(voteRef, current + 1);
+      localStorage.setItem(voterKey, '1');
+      showToast('Vote cast successfully! Thank you.', 'success');
+    } catch (err) {
+      console.error(err);
+      showToast('Could not cast vote. Please try again.', 'error');
+    }
+  };
+
+  // Load elections from Firebase
+  const electionsRef = ref(db, 'elections');
+  onValue(electionsRef, (snapshot) => {
+    const container = document.getElementById('elections-container');
+    if (!snapshot.exists()) {
+      container.innerHTML = `
+        <div class="no-elections">
+          <div style="font-size:2.5rem;margin-bottom:1rem">🗳</div>
+          <h3>No elections active</h3>
+          <p style="color:var(--ink-muted);font-size:.9rem;margin-top:.5rem;">Check back soon — the next election cycle will be announced here.</p>
+        </div>
+      `;
+      return;
+    }
+    let html = '';
+    snapshot.forEach(child => {
+      html += renderElection(child.key, child.val());
+    });
+    container.innerHTML = html;
+  });
+</script>
+<script src="../js/main.js"></script>
+</body>
+</html>
